@@ -1,7 +1,14 @@
-#include <iostream>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
 #include <filesystem>
+#include <iostream>
 #include <string>
 #include <thread>
+#include <vector>
 #include "FSE/fse.h"
 #include "FSE/huf.h"
 //#include "RANS/rANS_static4x16.h"
@@ -128,7 +135,7 @@ static inline int clampMin(int v, int min)
 char* WRITE_TIME() {
     time_t current_time = time(NULL);
     struct tm* local_time_info = localtime(&current_time);
-    char time_string[20] = { 0 };
+    static char time_string[20] = { 0 };
     strftime(time_string, sizeof(time_string), "%Y-%m-%d %H:%M:%S", local_time_info);
     //cout << time_string << endl;
     return time_string;

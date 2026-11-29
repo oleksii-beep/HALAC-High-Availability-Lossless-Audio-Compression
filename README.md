@@ -36,6 +36,23 @@ Reads from standard input and writes to standard output (-).
 Processes multiple files in one command and prints totals.
 Three builds by CPU level: AVX2, AVX and SSE2. On an unsupported CPU the program prints a clear error message.
 
+## Building from source
+
+The source in this repository provides separate encoder and decoder programs. On Linux, install a C/C++ toolchain and GNU Make, then run:
+
+```sh
+make
+```
+
+The binaries are written to `build/halac-encode` and `build/halac-decode`. For example:
+
+```sh
+build/halac-encode input.wav output.halac
+build/halac-decode output.halac decoded.wav
+```
+
+The encoder source currently supports 16-bit, stereo PCM WAV files. Build dependencies are included under `FSE/` and `XXH3/`.
+
 ## HALAC Compression Benchmark Results
 
 This benchmark compares HALAC 1.0.0 and HALAC 0.6.6 across five audio datasets, evaluating compressed file size, encoding time, and decoding time.

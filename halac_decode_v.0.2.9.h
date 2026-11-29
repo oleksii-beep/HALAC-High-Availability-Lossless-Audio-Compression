@@ -1,7 +1,13 @@
-#include <iostream>
+#include <algorithm>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
 #include <filesystem>
+#include <iostream>
 #include <string>
 #include <thread>
+#include <vector>
 #include "FSE/fse.h"
 #include "FSE/huf.h"
 #include "XXH3/xxhash.h"
